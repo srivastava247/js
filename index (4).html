@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sachin Tekriwal — CTO, NKB Workers · AI & Full-Stack Educator</title>
+<meta name="description" content="Sachin Tekriwal — CTO at NKB Workers. Teaching AI and full-stack development to engineers across India.">
+<meta property="og:title" content="Sachin Tekriwal — CTO & Educator">
+<meta property="og:description" content="CTO at NKB Workers. Teaching AI and full-stack development.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F4;
+    --bg-alt:#EBEEE8;
+    --panel:#FFFFFF;
+    --ink:#16241F;
+    --ink-soft:#4E5C56;
+    --ink-faint:#8B968F;
+    --accent:#1F6F5C;
+    --accent-dark:#154F41;
+    --accent-2:#B8902E;
+    --line:#DBE0D9;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  section{padding:110px 0;}
+  @media (max-width:720px){ section{padding:72px 0;} .wrap{padding:0 20px;} }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+  header{ position:sticky; top:0; z-index:50; background:rgba(246,247,244,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:600; font-size:19px; text-decoration:none; color:var(--ink); }
+  .brand .mark{ width:34px; height:34px; border-radius:8px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:500; }
+  .navlinks{ display:flex; gap:30px; list-style:none; margin:0; padding:0; }
+  .navlinks a{ text-decoration:none; font-size:14.5px; color:var(--ink-soft); font-weight:500; }
+  .navlinks a:hover{color:var(--accent);}
+  .navcta{ font-family:'IBM Plex Mono', monospace; font-size:13px; padding:9px 16px; border:1px solid var(--ink); border-radius:100px; text-decoration:none; white-space:nowrap; }
+  .navcta:hover{background:var(--ink); color:var(--bg);}
+  @media (max-width:860px){ .navlinks{display:none;} }
+
+  .hero{padding-top:96px; padding-bottom:96px;}
+  .hero-grid{ display:grid; grid-template-columns:1.25fr 0.9fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.06em; color:var(--accent-dark); text-transform:uppercase; display:inline-flex; align-items:center; gap:8px; margin-bottom:22px; }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block;}
+  h1.display{ font-size:clamp(38px, 5.4vw, 64px); line-height:1.05; }
+  h1.display em{ font-style:italic; color:var(--accent-dark); font-weight:500; }
+  .hero-sub{ margin-top:24px; font-size:18px; color:var(--ink-soft); max-width:520px; }
+  .hero-ctas{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn{ font-family:'IBM Plex Mono', monospace; font-size:14px; padding:13px 22px; border-radius:100px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+  .btn-primary{background:var(--ink); color:var(--bg);}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent-dark);}
+  .stats-row{ display:flex; gap:36px; margin-top:52px; flex-wrap:wrap; }
+  .stat b{ font-family:'Fraunces', serif; font-size:26px; font-weight:600; display:block; color:var(--ink); }
+  .stat span{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; }
+
+  .chalkboard{ background:var(--accent-dark); border-radius:18px; padding:26px; color:#EAF3EF; box-shadow:0 30px 60px -30px rgba(21,79,65,0.55); position:relative; overflow:hidden; }
+  .chalkboard::before{ content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px); background-size:5px 5px; pointer-events:none; }
+  .chalk-head{ display:flex; gap:7px; margin-bottom:18px; }
+  .chalk-dot{width:9px; height:9px; border-radius:50%; background:rgba(234,243,239,0.25);}
+  .chalk-line{ font-family:'IBM Plex Mono', monospace; font-size:13.5px; line-height:2; color:rgba(234,243,239,0.92); white-space:pre-wrap; }
+  .chalk-prompt{color:#8FD9C1;}
+  .chalk-cursor{ display:inline-block; width:8px; height:15px; background:#EAF3EF; margin-left:2px; animation:blink 1s steps(1) infinite; vertical-align:-2px; }
+  @keyframes blink{50%{opacity:0;}}
+
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:52px; flex-wrap:wrap; }
+  .section-tag{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-dark); margin-bottom:10px; display:block; }
+  .section-head h2{font-size:clamp(26px,3.2vw,38px);}
+  .section-note{max-width:360px; color:var(--ink-soft); font-size:15px;}
+
+  .about{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-body p{font-size:16.5px; color:var(--ink-soft); margin:0 0 16px;}
+  .about-body strong{color:var(--ink); font-weight:600;}
+  .principles{display:flex; flex-direction:column;}
+  .principle{ padding:22px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:56px 1fr; gap:18px; }
+  .principle:last-child{border-bottom:1px solid var(--line);}
+  .principle .idx{font-family:'IBM Plex Mono', monospace; color:var(--ink-faint); font-size:14px; padding-top:2px;}
+  .principle h3{font-size:17px; margin-bottom:6px;}
+  .principle p{margin:0; color:var(--ink-soft); font-size:14.5px;}
+
+  .ledger{border-top:1px solid var(--line);}
+  .ledger-row{ display:grid; grid-template-columns:110px 1fr 1fr; gap:24px; padding:30px 0; border-bottom:1px solid var(--line); }
+  @media (max-width:760px){ .ledger-row{grid-template-columns:1fr; gap:8px;} }
+  .ledger-year{font-family:'IBM Plex Mono', monospace; color:var(--accent-dark); font-size:15px; padding-top:2px;}
+  .ledger-role h3{font-size:20px; margin-bottom:6px;}
+  .ledger-role span{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-faint);}
+  .ledger-desc p{margin:0; color:var(--ink-soft); font-size:15px;}
+
+  .syllabus-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  @media (max-width:900px){.syllabus-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.syllabus-grid{grid-template-columns:1fr;}}
+  .course-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; display:flex; flex-direction:column; gap:14px; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .course-card:hover{ transform:translateY(-4px); box-shadow:0 22px 40px -26px rgba(22,36,31,0.28); border-color:var(--accent); }
+  .course-code{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--accent-dark); background:rgba(31,111,92,0.08); width:fit-content; padding:5px 10px; border-radius:6px; }
+  .course-card h3{font-size:19px; line-height:1.25;}
+  .course-card p{margin:0; color:var(--ink-soft); font-size:14.5px;}
+  .course-meta{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint); padding-top:8px; border-top:1px dashed var(--line); }
+
+  .skills{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+  @media (max-width:860px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-group h3{font-size:16px; margin-bottom:16px; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent-dark); font-weight:500;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; padding:6px 12px; background:var(--panel); border:1px solid var(--line); border-radius:100px; color:var(--ink-soft); }
+
+  .github-panel{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:860px){.github-panel{grid-template-columns:1fr;}}
+  .gh-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .gh-card img{border-radius:8px; width:100%;}
+  .gh-username{font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--accent-dark); text-decoration:none;}
+
+  .writing{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .article-list{display:flex; flex-direction:column;}
+  .article-row{ display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; padding:26px 0; border-top:1px solid var(--line); text-decoration:none; color:var(--ink); }
+  .article-list a.article-row:last-child{border-bottom:1px solid var(--line);}
+  .article-row:hover h3{color:var(--accent-dark);}
+  .article-row h3{font-size:19px; font-weight:500; margin-bottom:6px; transition:color .15s;}
+  .article-row span.tag2{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-faint);}
+  .article-arrow{font-family:'IBM Plex Mono', monospace; font-size:20px; color:var(--ink-faint);}
+
+  .contact-panel{ background:var(--accent-dark); color:#EAF3EF; border-radius:22px; padding:64px 56px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; }
+  @media (max-width:860px){.contact-panel{grid-template-columns:1fr; padding:44px 28px;}}
+  .contact-panel h2{color:#fff; font-size:clamp(28px,3.6vw,40px);}
+  .contact-panel p{color:rgba(234,243,239,0.78); font-size:16px; max-width:420px; margin-top:16px;}
+  .contact-links{display:flex; flex-direction:column; gap:16px; margin-top:28px;}
+  .contact-links a{ text-decoration:none; color:#EAF3EF; font-family:'IBM Plex Mono', monospace; font-size:14.5px; display:flex; align-items:center; gap:10px; border-bottom:1px solid rgba(234,243,239,0.18); padding-bottom:12px; }
+  .contact-links a:hover{color:#8FD9C1;}
+  .avail{ background:rgba(234,243,239,0.08); border:1px solid rgba(234,243,239,0.18); border-radius:14px; padding:24px; align-self:start; }
+  .avail .dot{width:8px; height:8px; border-radius:50%; background:#8FD9C1; display:inline-block; margin-right:8px;}
+  .avail p{margin:0 0 10px; font-family:'IBM Plex Mono', monospace; font-size:13px; color:#8FD9C1;}
+  .avail small{color:rgba(234,243,239,0.65); font-size:13px; line-height:1.6;}
+
+  footer{padding:40px 0; text-align:center;}
+  footer p{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-faint); margin:0;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand"><span class="mark">ST</span>Sachin Tekriwal</a>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#track">Track Record</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#github">GitHub</a></li>
+      <li><a href="#writing">Writing</a></li>
+    </ul>
+    <a href="#contact" class="navcta">Get in touch →</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">CTO, NKB Workers · Educator</span>
+        <h1 class="display">Building AI systems. <em>Teaching</em> full-stack engineers.</h1>
+        <p class="hero-sub">I'm Sachin Tekriwal — CTO at NKB Workers, and a teacher of AI and full-stack development for engineers across India. My work sits at the intersection of applied AI and production-grade software.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Book office hours ↗</a>
+          <a href="#teaching" class="btn btn-ghost">See what I teach</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><b>NKB Workers</b><span>Current — CTO</span></div>
+          <div class="stat"><b>AI + Full-Stack</b><span>What I Teach</span></div>
+          <div class="stat"><b>@tekriwals-edu</b><span>GitHub</span></div>
+        </div>
+      </div>
+
+      <div class="chalkboard">
+        <div class="chalk-head">
+          <span class="chalk-dot"></span><span class="chalk-dot"></span><span class="chalk-dot"></span>
+        </div>
+        <div class="chalk-line"><span class="chalk-prompt">$</span> whoami</div>
+        <div class="chalk-line">Sachin Tekriwal — CTO, NKB Workers</div>
+        <div class="chalk-line"><span class="chalk-prompt">$</span> also_teaches</div>
+        <div class="chalk-line">AI systems · full-stack development</div>
+        <div class="chalk-line"><span class="chalk-prompt">$</span> philosophy</div>
+        <div class="chalk-line">"build the system, then teach the builders"<span class="chalk-cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-body">
+        <span class="section-tag">About</span>
+        <h2 style="margin-bottom:22px;">Two disciplines, <em style="font-style:italic;color:var(--accent-dark);">one habit of mind.</em></h2>
+        <p>As <strong>CTO of NKB Workers</strong>, I set technical direction, build engineering systems, and bring applied AI into real production workflows.</p>
+        <p>As a <strong>teacher</strong>, I take that same instinct for structure into the classroom — helping engineers go from writing code to building full-stack, AI-powered systems with confidence.</p>
+        <p>Both roles come from the same place: a belief that the clearest explanation and the cleanest system are usually the same thing.</p>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <span class="idx">01</span>
+          <div><h3>Systems before tasks</h3><p>Solve the class of problem, not just the instance in front of you.</p></div>
+        </div>
+        <div class="principle">
+          <span class="idx">02</span>
+          <div><h3>Teach what you build</h3><p>If I can't explain a decision simply, I haven't understood it well enough.</p></div>
+        </div>
+        <div class="principle">
+          <span class="idx">03</span>
+          <div><h3>AI as leverage, not magic</h3><p>Applied AI should make real systems better — not add noise on top of them.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="track">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Track Record</span>
+          <h2>Built as an engineering leader.</h2>
+        </div>
+        <p class="section-note">Replace with your exact dates and outcomes — this is a starting structure.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row">
+          <div class="ledger-year mono">Present</div>
+          <div class="ledger-role"><h3>Chief Technology Officer</h3><span>NKB Workers</span></div>
+          <div class="ledger-desc"><p>Set technical strategy, lead full-stack engineering, and drive applied-AI initiatives across the product line.</p></div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-year mono">Earlier</div>
+          <div class="ledger-role"><h3>Full-Stack Engineering Lead</h3><span>[Company Name]</span></div>
+          <div class="ledger-desc"><p>Owned architecture for core systems and mentored engineers moving into senior and leadership roles.</p></div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-year mono">Earlier</div>
+          <div class="ledger-role"><h3>Software Engineer</h3><span>[Company Name]</span></div>
+          <div class="ledger-desc"><p>Built the early foundations across backend, frontend, and data systems.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teaching" style="background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Teaching</span>
+          <h2>Six things I teach most.</h2>
+        </div>
+        <p class="section-note">Practical, jargon-free sessions on AI and full-stack development — built from what I actually practise as a CTO.</p>
+      </div>
+      <div class="syllabus-grid">
+        <div class="course-card">
+          <span class="course-code">AI-110</span>
+          <h3>AI Fundamentals</h3>
+          <p>How language models actually reason, where they break, and how to design around it.</p>
+          <div class="course-meta"><span>4 sessions</span><span>All levels</span></div>
+        </div>
+        <div class="course-card">
+          <span class="course-code">AI-220</span>
+          <h3>Applied AI &amp; Agents</h3>
+          <p>Building AI systems that act, delegate, and integrate into real production workflows.</p>
+          <div class="course-meta"><span>6 sessions</span><span>Engineers</span></div>
+        </div>
+        <div class="course-card">
+          <span class="course-code">FS-101</span>
+          <h3>Full-Stack Foundations</h3>
+          <p>Frontend to backend to database — building and shipping a complete product end to end.</p>
+          <div class="course-meta"><span>8 sessions</span><span>Beginners</span></div>
+        </div>
+        <div class="course-card">
+          <span class="course-code">FS-210</span>
+          <h3>Production-Grade Systems</h3>
+          <p>APIs, cloud infra, and databases that hold up under real-world load.</p>
+          <div class="course-meta"><span>6 sessions</span><span>Engineers</span></div>
+        </div>
+        <div class="course-card">
+          <span class="course-code">ARCH-201</span>
+          <h3>Systems Architecture</h3>
+          <p>Designing backend systems that scale without collapsing under their own complexity.</p>
+          <div class="course-meta"><span>6 sessions</span><span>Engineers</span></div>
+        </div>
+        <div class="course-card">
+          <span class="course-code">CTO-301</span>
+          <h3>Becoming a CTO</h3>
+          <p>What actually changes when you move from senior engineer to technical executive.</p>
+          <div class="course-meta"><span>5 sessions</span><span>Senior ICs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Expertise</span>
+          <h2>Tools of the trade.</h2>
+        </div>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>AI &amp; Language Models</h3>
+          <div class="tag-row">
+            <span class="tag">LLMs</span><span class="tag">AI Agents</span><span class="tag">Prompt Engineering</span><span class="tag">RAG Systems</span><span class="tag">Embeddings</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Full-Stack Development</h3>
+          <div class="tag-row">
+            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">APIs</span><span class="tag">Databases</span><span class="tag">Cloud Infra</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Leadership</h3>
+          <div class="tag-row">
+            <span class="tag">Technical Strategy</span><span class="tag">Team Scaling</span><span class="tag">Architecture Reviews</span><span class="tag">Mentorship</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Open Source</span>
+          <h2>On GitHub.</h2>
+        </div>
+        <a href="https://github.com/tekriwals-edu" class="gh-username">github.com/tekriwals-edu ↗</a>
+      </div>
+      <div class="github-panel">
+        <div class="gh-card">
+          <img src="https://github-readme-stats.vercel.app/api?username=tekriwals-edu&show_icons=true&theme=graywhite&hide_border=true&bg_color=FFFFFF&title_color=154F41&icon_color=1F6F5C&text_color=4E5C56" alt="Sachin Tekriwal's GitHub stats">
+        </div>
+        <div class="gh-card">
+          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=tekriwals-edu&layout=compact&theme=graywhite&hide_border=true&bg_color=FFFFFF&title_color=154F41&text_color=4E5C56" alt="Sachin Tekriwal's top languages">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="writing" id="writing">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Writing</span>
+          <h2>Thinking, in public.</h2>
+        </div>
+        <p class="section-note">Link these to your real posts — Medium, dev.to, or your own blog.</p>
+      </div>
+      <div class="article-list">
+        <a href="#" class="article-row">
+          <div><h3>What changes when you become a CTO</h3><span class="tag2">LEADERSHIP · 6 MIN READ</span></div>
+          <span class="article-arrow">→</span>
+        </a>
+        <a href="#" class="article-row">
+          <div><h3>Teaching full-stack engineers to think in systems</h3><span class="tag2">TEACHING · 5 MIN READ</span></div>
+          <span class="article-arrow">→</span>
+        </a>
+        <a href="#" class="article-row">
+          <div><h3>Where AI agents actually help in production</h3><span class="tag2">AI · 7 MIN READ</span></div>
+          <span class="article-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div>
+          <h2>Let's build — or teach — something intelligent.</h2>
+          <p>Open to select CTO advisory work, technical leadership conversations, and teaching engagements on AI and full-stack development.</p>
+          <div class="contact-links">
+            <a href="mailto:sachintekriwal@gmail.com">✉ sachintekriwal@gmail.com</a>
+            <a href="https://github.com/tekriwals-edu">GH github.com/tekriwals-edu</a>
+            <a href="#">in LinkedIn Profile</a>
+          </div>
+        </div>
+        <div class="avail">
+          <p><span class="dot"></span>AVAILABILITY</p>
+          <small>Currently taking a limited number of advisory and teaching engagements each quarter. Reach out with a short note on what you're building.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 · Sachin Tekriwal — CTO, NKB Workers · AI &amp; Full-Stack Educator</p>
+</footer>
+
+</body>
+</html>
